@@ -1,0 +1,27 @@
+{
+ "_about": "Made by tools/build_client_template.py from the platform's pushCheck settings. Do not edit: a changed copy counts as a custom check.",
+ "required": "build tests sanitizers tsan",
+ "baseBranches": "main master develop",
+ "warningFlags": "-Wall -Wextra -Wpedantic -Werror",
+ "sanitizers": "address,undefined",
+ "concurrencySanitizer": "thread",
+ "sanitizerFlags": "-O1 -g -fno-omit-frame-pointer -fno-sanitize-recover=all",
+ "concurrencyPattern": "#\\s*include\\s*<(thread|atomic|mutex|shared_mutex|future|condition_variable|stop_token|semaphore|latch|barrier|pthread\\.h)>|\\bpthread_",
+ "hygiene": {
+  "maxFileKb": 1024,
+  "artifactDirs": "build build-* cmake-build-* bin obj out .cache CMakeFiles __pycache__ node_modules *.dSYM .vs Debug Release",
+  "artifactFiles": "*.o *.obj *.a *.lib *.so *.dylib *.dll *.exe *.out *.gch *.pch *.pyc *.class .DS_Store CMakeCache.txt core",
+  "binaryOk": "*.png *.jpg *.jpeg *.gif *.webp *.ico *.pdf *.woff2 *.ttf",
+  "secretFiles": ".env .env.* *.pem *.key *.p12 *.pfx *.keystore id_rsa id_dsa id_ecdsa id_ed25519 credentials.json .netrc .npmrc",
+  "secretFilesOk": ".env.example .env.sample .env.template",
+  "secretPattern": "AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{36,}|sk-[A-Za-z0-9_-]{24,}|xox[baprs]-[A-Za-z0-9-]{10,}|(?i:(api[_-]?key|secret|token|passwd|password)\\s*[:=]\\s*[\"'][^\"'\\s]{12,}[\"'])",
+  "debugPattern": "\\b(printf|fprintf|puts)\\s*\\(|\\bstd::(cout|cerr|clog)\\b|\\bstd::print(ln)?\\s*\\(",
+  "debugMaxPerFile": 5,
+  "commentedCodeMinLines": 4,
+  "blockOn": "secret"
+ },
+ "timeouts": {
+  "build": 300,
+  "test": 120
+ }
+}

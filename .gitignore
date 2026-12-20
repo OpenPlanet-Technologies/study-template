@@ -1,0 +1,42 @@
+# Build output: it is made again from the sources, so it never goes into git.
+build/
+build-*/
+cmake-build-*/
+out/
+.cache/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.dSYM/
+__pycache__/
+*.pyc
+
+# Editors and the operating system
+.vscode/
+.idea/
+.vs/
+.DS_Store
+
+# Secrets never go into a repository, private or not
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+.netrc
+
+# The report of a check you ran yourself
+op-check-report.json
